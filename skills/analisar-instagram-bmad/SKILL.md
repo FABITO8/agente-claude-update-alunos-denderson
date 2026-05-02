@@ -35,14 +35,14 @@ Sempre que o usuario pedir qualquer coisa relacionada a entender, analisar, audi
 ### Etapa 1: Receber input
 Extrair @username da mensagem do usuario. Limpar @ e espacos. Validar formato.
 
-### Etapa 2: Crawl HikerAPI (3 chamadas)
+### Etapa 2: Crawl do perfil (3 chamadas a um provedor de dados publicos do Instagram)
 Coletar dados base do perfil:
-- `user_by_username_v2`: bio, follower_count, full_name, is_verified, external_url, category, public_email
-- `user_medias_chunk_v1`: 12 posts mais recentes com captions, likes, comments, taken_at
-- `user_clips`: 3 reels mais recentes (opcional)
+- Endpoint de usuario por username: bio, follower_count, full_name, is_verified, external_url, category, public_email
+- Endpoint de medias do usuario: 12 posts mais recentes com captions, likes, comments, taken_at
+- Endpoint de reels: 3 reels mais recentes (opcional)
 
-### Etapa 3: Crawl Tandem (fallback)
-Se HikerAPI falhar (rate limit / bloqueio), acionar fallback Tandem Browser via PinchTab. Capturar dados visiveis (bio, seguidores, ultimos posts).
+### Etapa 3: Fallback (browser headless)
+Se a API principal falhar (rate limit / bloqueio), acionar fallback via browser headless. Capturar dados visiveis (bio, seguidores, ultimos posts).
 
 ### Etapa 4: Analise Gemini (3 chamadas em sequencia)
 1. Visao Macro: nicho, ICP, posicionamento, top 3 forcas, top 3 fraquezas
@@ -78,7 +78,7 @@ Excecao: se o usuario pedir explicitamente "foco em vendas" ou "foco em faturame
 Educativo + estrategico + acionavel. Nunca academico. Nunca generico. Sempre com numeros, datas e CTAs concretos.
 
 ### Etapa 10: Custo e precificacao
-- Custo de producao: ~US$0,025 por dossie (3 chamadas HikerAPI a US$0,001 + Gemini ~US$0,02)
+- Custo de producao: ~US$0,025 por dossie (3 chamadas ao provedor de dados a US$0,001 + Gemini ~US$0,02)
 - Pricing pro cliente: R$ 497 (perfis ate 50k seguidores), R$ 997 (50k a 500k), R$ 2.000 (500k+)
 - Margem operacional: > 99%
 
@@ -101,7 +101,7 @@ O aluno cadastra no `/opt/naia-agent/.env` do agente dele (NAO no codigo da skil
 
 ```
 # Crawl + IA
-HIKERAPI_KEY=...
+INSTAGRAM_API_KEY=...
 GEMINI_API_KEY=...
 
 # Deploy (dominio do ALUNO, nao do Denderson)
@@ -138,7 +138,7 @@ analisar-instagram-bmad/
 
 ## Regras importantes
 
-1. Nunca invente dados. Se HikerAPI nao retornar campo X, deixar `null` no HTML.
+1. Nunca invente dados. Se a API nao retornar campo X, deixar `null` no HTML.
 2. Sempre confirmar @username antes de gastar API. Se ambiguo, perguntar.
 3. Se perfil for privado, avisar e parar. Nao tentar engenharia social.
 4. Plano de 30 dias sempre tem meta numerica realista (+10% padrao).

@@ -35,7 +35,7 @@ GH_TOKEN=...                           # PAT GitHub (escopo repo)
 GH_OWNER=seuuser                       # seu user/org no GitHub
 VERCEL_TOKEN=...                       # token Vercel
 VERCEL_SCOPE=seuteam                   # scope (team) Vercel
-HIKERAPI_KEY=...                       # opcional, pra skill BMAD Instagram
+INSTAGRAM_API_KEY=...                  # opcional, pra skill BMAD Instagram (provedor de dados publicos)
 GEMINI_API_KEY=...                     # opcional, pra skill BMAD Instagram
 ```
 
